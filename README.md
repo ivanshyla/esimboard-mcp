@@ -54,10 +54,10 @@ Zero dependencies, Node.js 18+:
 
 | Tool | Description |
 | :--- | :--- |
-| `compare_country_esims` | Compare live travel eSIM plans for any country or region (`destination`, `min_gb`, `max_price_usd`, `voice_only`, `no_app`, `no_ekyc`, `sort_by`). |
-| `find_best_esim_deal` | Find the single cheapest total-price or lowest price-per-GB eSIM plan for a destination and trip length. |
-| `list_esim_providers` | List all tracked eSIM providers with live plan counts, app requirements, hotspot rules, and activation windows. |
-| `search_destinations` | Search supported countries and regional bundles by name or ISO-2 code. |
+| `compare_country_esims` | Compare live travel eSIM plans across 7 providers for any country or region (`destination`, `min_gb`, `include_unlimited`, `sort_by`). |
+| `find_cheapest_esim` | Find the single cheapest and best-value-per-GB eSIM plan for a destination and target data tier (`destination`, `target_gb`). |
+| `get_provider_profile` | Get an objective provider dossier (pros, cons, app requirement, hotspot policy, eKYC, activation window, sample pricing). |
+| `list_destinations` | List supported countries and regional bundles with live plan counts, provider counts, and lowest USD starting prices (`search`, `limit`). |
 
 ## Free Embeddable Blogger Widget & REST API
 
