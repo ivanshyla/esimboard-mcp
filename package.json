@@ -1,0 +1,32 @@
+{
+  "name": "esimboard-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for live travel eSIM price comparisons across 223 destinations and 7 live API providers (eSIMBoard.com)",
+  "license": "MIT",
+  "homepage": "https://esimboard.com/ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ivanshyla/esimboard-mcp.git"
+  },
+  "bin": {
+    "esimboard-mcp": "./bin/esimboard-mcp.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "esim",
+    "travel",
+    "roaming",
+    "price-comparison",
+    "esimboard"
+  ],
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ]
+}
