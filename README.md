@@ -1,5 +1,7 @@
 # eSIMBoard MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ivanshyla-esimboard-mcp-e8b85328/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ivanshyla-esimboard-mcp-e8b85328)
+
 [![Live MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-2563eb)](https://esimboard.com/api/mcp)
 [![Zero Auth](https://img.shields.io/badge/Auth-None%20Required-10b981)](https://esimboard.com/ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate)](./LICENSE)
