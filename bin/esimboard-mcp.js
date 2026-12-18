@@ -2,10 +2,8 @@
 'use strict';
 
 /**
- * eSIMBoard MCP Bridge (stdio <-> Streamable HTTP JSON-RPC 2.0)
- * Connects local MCP clients (Claude Desktop, Cursor, Windsurf, VS Code) to the
- * public zero-auth eSIMBoard MCP server at https://esimboard.com/api/mcp.
- * Zero external dependencies — requires Node.js 18+.
+ * esimboard-mcp — Zero-dependency stdio bridge to the public eSIMBoard MCP server.
+ * Proxies JSON-RPC 2.0 MCP messages from stdin/stdout to https://esimboard.com/api/mcp.
  */
 
 const readline = require('readline');
@@ -18,25 +16,15 @@ const rl = readline.createInterface({
 });
 
 async function forward(line) {
-  const trimmed = line.trim();
+  const trimmed = String(line || '').trim();
   if (!trimmed) return;
-  let reqObj;
+  let parsed;
   try {
-    reqObj = JSON.parse(trimmed);
+    parsed = JSON.parse(trimmed);
   } catch {
-    return;
-  }
-  // JSON-RPC notifications (no id) require no response
-  if (reqObj.id === undefined || reqObj.id === null) {
-    try {
-      await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: trimmed,
-      });
-    } catch {
-      /* ignore notification network error */
-    }
+    process.stdout.write(
+      JSON.stringify({ jsonrpc: '2.0', error: { code: -32700, message: 'Parse error' }, id: null }) + '\n'
+    );
     return;
   }
 
@@ -45,27 +33,29 @@ async function forward(line) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Accept: 'application/json, text/event-stream',
-        'User-Agent': 'esimboard-mcp-bridge/1.0.0',
+        Accept: 'application/json',
+        'User-Agent': 'esimboard-mcp/1.0.0',
       },
-      body: trimmed,
+      body: JSON.stringify(parsed),
     });
+    if (res.status === 202) return;
     const text = await res.text();
     if (text && text.trim()) {
-      process.stdout.write(`${text.trim()}\n`);
-    } else {
-      process.stdout.write(
-        `${JSON.stringify({ jsonrpc: '2.0', id: reqObj.id, error: { code: -32603, message: `Empty response (HTTP ${res.status})` } })}\n`
-      );
+      process.stdout.write(text.trim() + '\n');
     }
   } catch (err) {
-    process.stdout.write(
-      `${JSON.stringify({ jsonrpc: '2.0', id: reqObj.id, error: { code: -32603, message: err.message || 'Upstream MCP request failed' } })}\n`
-    );
+    if (parsed && Object.prototype.hasOwnProperty.call(parsed, 'id')) {
+      process.stdout.write(
+        JSON.stringify({
+          jsonrpc: '2.0',
+          id: parsed.id,
+          error: { code: -32603, message: `eSIMBoard MCP bridge error: ${err.message}` },
+        }) + '\n'
+      );
+    }
   }
 }
 
-let queue = Promise.resolve();
 rl.on('line', (line) => {
-  queue = queue.then(() => forward(line));
+  forward(line);
 });

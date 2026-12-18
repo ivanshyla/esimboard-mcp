@@ -1,27 +1,21 @@
 # eSIMBoard MCP Server
 
-[![Live MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-2563eb)](https://esimboard.com/api/mcp)
-[![Zero Auth](https://img.shields.io/badge/Auth-None%20Required-10b981)](https://esimboard.com/ai)
-[![License: MIT](https://img.shields.io/badge/License-MIT-slate)](./LICENSE)
+Free, public, read-only **Model Context Protocol (MCP)** server for live travel eSIM price comparison across **227 destinations** and **9 live-synced providers** (17,700+ real API plans, zero guessed prices).
 
-Public Model Context Protocol (MCP) server and zero-dependency stdio bridge for **[eSIMBoard.com](https://esimboard.com)** — an independent, real-time travel eSIM price comparison database with a strict **Zero Guessed Prices** policy.
+- **Website:** https://esimboard.com
+- **MCP Endpoint (Streamable HTTP):** `https://esimboard.com/api/mcp`
+- **Discovery Manifest:** https://esimboard.com/.well-known/mcp.json
+- **OpenAPI 3.1 Schema:** https://esimboard.com/openapi.json
+- **Open Global eSIM Price Index 2026:** https://esimboard.com/price-index (`https://esimboard.com/api/price-index`)
+- **Verified Promo Codes:** https://esimboard.com/coupons
 
-- **14,000+ live API plans** across **223 countries & regional bundles**
-- **7 live-synced providers:** Airalo, CleanWhale eSIM, Roamless, eSIM4Travel, Breeze eSIM (eSIMGo), MicroEsim, Voyafly
-- **Zero API key required** — free, read-only public endpoint (`https://esimboard.com/api/mcp`)
-- Supports **Streamable HTTP** (`JSON-RPC 2.0`), **ChatGPT Apps SDK Skybridge** widget, and **OpenAPI 3.1** (`https://esimboard.com/openapi.json`)
+## Live-Synced Providers
 
----
+Airalo · Breeze eSIM · CleanWhale eSIM · eSIM4Travel · eSIMbundle · MicroEsim · Roamless · Tutu eSIM · Voyafly
 
-## Option 1: Remote Streamable HTTP (Recommended — No Install)
+## Quick Setup
 
-Point any MCP client that supports remote HTTP servers directly to:
-
-```
-https://esimboard.com/api/mcp
-```
-
-### Claude Code / Cursor / Windsurf (`mcp.json`)
+### Remote Streamable HTTP (Recommended — Claude, Cursor, Windsurf, ChatGPT)
 
 ```json
 {
@@ -33,39 +27,28 @@ https://esimboard.com/api/mcp
 }
 ```
 
-## Option 2: Local `stdio` Bridge (Claude Desktop & Legacy MCP Clients)
-
-Zero dependencies, Node.js 18+:
+### Local stdio Bridge (Zero dependencies, Node.js 18+)
 
 ```json
 {
   "mcpServers": {
     "esimboard": {
-      "command": "npx",
-      "args": ["-y", "github:ivanshyla/esimboard-mcp"]
+      "command": "node",
+      "args": ["bin/esimboard-mcp.js"]
     }
   }
 }
 ```
 
----
-
-## Available MCP Tools
+## Available Tools
 
 | Tool | Description |
-| :--- | :--- |
-| `compare_country_esims` | Compare live travel eSIM plans across 7 providers for any country or region (`destination`, `min_gb`, `include_unlimited`, `sort_by`). |
-| `find_cheapest_esim` | Find the single cheapest and best-value-per-GB eSIM plan for a destination and target data tier (`destination`, `target_gb`). |
-| `get_provider_profile` | Get an objective provider dossier (pros, cons, app requirement, hotspot policy, eKYC, activation window, sample pricing). |
-| `list_destinations` | List supported countries and regional bundles with live plan counts, provider counts, and lowest USD starting prices (`search`, `limit`). |
-
-## Free Embeddable Blogger Widget & REST API
-
-- **Free Embed Widget:** [https://esimboard.com/embed](https://esimboard.com/embed) (`<iframe>` live price tables for travel blogs)
-- **Public JSON Compare API:** `https://esimboard.com/api/compare?country=JP&min_gb=10`
-- **OpenAPI 3.1 Spec:** `https://esimboard.com/openapi.json`
-- **MCP Manifest:** `https://esimboard.com/.well-known/mcp.json`
+| --- | --- |
+| `compare_country_esims` | Compare live travel eSIM plans across 9 providers for any country or region (`destination`, `min_gb`, `include_unlimited`, `sort_by`). |
+| `find_cheapest_esim` | Find the single cheapest and best-value-per-GB eSIM plan for a destination and data tier (`destination`, `target_gb`). |
+| `get_provider_profile` | Objective provider dossier: pros, cons, app requirement, hotspot policy, eKYC requirement, activation window, and sample pricing. |
+| `list_destinations` | List available countries and regions with live plan counts, provider counts, and lowest starting price in USD. |
 
 ## License
 
-MIT — maintained by [eSIMBoard.com](https://esimboard.com) (CleanWhale Group).
+MIT — Operated by [eSIMBoard](https://esimboard.com) (Clean Whale Sp. z o.o.).
